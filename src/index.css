@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #17181a;
+  --color-slate1: #232427;
+  --color-slate2: #34363b;
+  --color-ivory: #f2ecdd;
+  --color-marigold: #d9822b;
+  --color-pine: #47703f;
+  --color-crimson: #a93b2e;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+}
+
+/* landscape phones */
+@custom-variant short (@media (max-height: 520px));
+
+html, body, #root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #17181a;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@utility safe {
+  padding-top: max(env(safe-area-inset-top), 0.6rem);
+}
+@utility safe-b {
+  margin-bottom: env(safe-area-inset-bottom);
+}
+
+@layer components {
+  .hud-card {
+    background: rgb(23 24 26 / 0.78);
+    border-left: 3px solid #d9822b;
+    padding: 0.4rem 0.7rem;
+    border-radius: 2px;
+  }
+  .hud-label {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgb(242 236 221 / 0.6);
+  }
+  .hud-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 3px;
+    background: rgb(23 24 26 / 0.78);
+    cursor: pointer;
+  }
+}
